@@ -23,6 +23,7 @@ export const ArticleInteractive: React.FC<ArticleInteractiveProps> = ({
   headings
 }) => {
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const [copiedCitation, setCopiedCitation] = useState(false);
   const [comments, setComments] = useState<Comment[]>([]);
   const [loadingComments, setLoadingComments] = useState(true);
   const [authorName, setAuthorName] = useState('');
@@ -102,6 +103,15 @@ export const ArticleInteractive: React.FC<ArticleInteractiveProps> = ({
   const currentUrl = typeof window !== 'undefined' ? window.location.href : `https://ubaidblogs.com/post/${post.slug}`;
   const encodedTitle = encodeURIComponent(post.title);
   const encodedUrl = encodeURIComponent(currentUrl);
+  const citationHtml = `<a href="${currentUrl}" target="_blank" rel="noopener">${post.title} — UbaidBlogs</a>`;
+
+  const handleCopyCitation = async () => {
+    try {
+      await navigator.clipboard.writeText(citationHtml);
+      setCopiedCitation(true);
+      setTimeout(() => setCopiedCitation(false), 2000);
+    } catch {}
+  };
 
   // Submit comment
   const handleCommentSubmit = async (e: React.FormEvent) => {
@@ -176,7 +186,7 @@ export const ArticleInteractive: React.FC<ArticleInteractiveProps> = ({
           <span>Share this article:</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* X / Twitter */}
           <a
             href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
@@ -210,6 +220,39 @@ export const ArticleInteractive: React.FC<ArticleInteractiveProps> = ({
             <LinkedinIcon className="w-4 h-4" />
           </a>
 
+          {/* WhatsApp */}
+          <a
+            href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-2.5 py-2 rounded-lg bg-[#19202E] hover:bg-[#25D366] hover:text-black text-[11px] font-bold text-gray-300 transition-colors"
+            title="Share on WhatsApp"
+          >
+            WhatsApp
+          </a>
+
+          {/* Reddit */}
+          <a
+            href={`https://www.reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-2.5 py-2 rounded-lg bg-[#19202E] hover:bg-[#FF4500] hover:text-white text-[11px] font-bold text-gray-300 transition-colors"
+            title="Share on Reddit"
+          >
+            Reddit
+          </a>
+
+          {/* Telegram */}
+          <a
+            href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-2.5 py-2 rounded-lg bg-[#19202E] hover:bg-[#229ED9] hover:text-white text-[11px] font-bold text-gray-300 transition-colors"
+            title="Share on Telegram"
+          >
+            Telegram
+          </a>
+
           {/* Copy URL */}
           <button
             onClick={handleCopyLink}
@@ -225,6 +268,25 @@ export const ArticleInteractive: React.FC<ArticleInteractiveProps> = ({
               <>
                 <Copy className="w-3.5 h-3.5" />
                 <span>Copy Link</span>
+              </>
+            )}
+          </button>
+
+          {/* Copy HTML Citation / Backlink */}
+          <button
+            onClick={handleCopyCitation}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FFD21F]/10 hover:bg-[#FFD21F] hover:text-black border border-[#FFD21F]/30 text-xs font-semibold text-[#FFD21F] transition-all"
+            title="Copy HTML citation link to reference this guide on your site"
+          >
+            {copiedCitation ? (
+              <>
+                <Check className="w-3.5 h-3.5" />
+                <span>Citation Copied!</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5" />
+                <span>Cite Guide</span>
               </>
             )}
           </button>

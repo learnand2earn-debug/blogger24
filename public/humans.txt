@@ -1,0 +1,11 @@
+/* TEAM */
+Publication: UbaidBlogs
+Tagline: Knowledge • Technology • Success
+Site: https://ubaidblogs.com
+Contact: https://ubaidblogs.com/contact
+
+/* EDITORIAL FOCUS */
+Topics: Artificial Intelligence, Autonomous AI Agents, Next.js & Web Development, Technical & Programmatic SEO, Digital Marketing, Cybersecurity, Productivity.
+
+/* STANDARDS */
+Standards: HTML5, CSS3, TypeScript, Schema.org JSON-LD, OpenGraph, RSS 2.0, XML Sitemap, llms.txt
