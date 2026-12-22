@@ -155,6 +155,21 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        {/* Google Tag Manager (GTM-58XLTZ3N) */}
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-58XLTZ3N"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
         <link rel="alternate" type="application/rss+xml" title="UbaidBlogs RSS Feed" href="/feed.xml" />
         {globalSchemas.map((schema, i) => (
           <script
@@ -165,6 +180,14 @@ export default function RootLayout({
         ))}
       </head>
       <body className="bg-[#07090D] text-[#F5F7FA] min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-[#FFD21F]/30 selection:text-[#FFD21F]">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-58XLTZ3N"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <AdsterraProvider config={adsterraConfig}>
           <AdsterraGlobalScripts />
           <Header />
