@@ -15,7 +15,7 @@ export async function POST() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.site').replace(/\/+$/, '');
+    const baseUrl = 'https://ubaidblogs.site';
     const host = new URL(baseUrl).host;
     const { posts } = db.getPosts({ status: 'published', limit: 200 });
 

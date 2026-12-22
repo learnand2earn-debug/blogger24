@@ -6,15 +6,19 @@ import { db } from '@/lib/db';
 export const dynamic = 'force-dynamic';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.site').replace(/\/+$/, '');
+  const baseUrl = 'https://ubaidblogs.site';
   const { posts } = db.getPosts({ status: 'published', limit: 1000 });
   const categories = db.getCategories();
 
-  // Collect all unique tag slugs from published posts
+  // Collect all unique XML-safe tag slugs from published posts
   const tagSlugs = new Set<string>();
   for (const post of posts) {
     for (const tag of post.tags || []) {
-      const slug = tag.toLowerCase().trim().replace(/\s+/g, '-');
+      const slug = tag
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
       if (slug) tagSlugs.add(slug);
     }
   }

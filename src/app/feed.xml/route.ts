@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const { posts } = db.getPosts({ status: 'published', limit: 30 });
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.site').replace(/\/+$/, '');
+  const baseUrl = 'https://ubaidblogs.site';
 
   const rssItems = posts
     .map(
@@ -38,7 +38,7 @@ export async function GET() {
   return new NextResponse(rss, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 's-maxage=3600, stale-while-revalidate',
+      'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=60',
     },
   });
 }
