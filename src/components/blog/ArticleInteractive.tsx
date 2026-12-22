@@ -100,7 +100,7 @@ export const ArticleInteractive: React.FC<ArticleInteractiveProps> = ({
     } catch {}
   };
 
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : `https://ubaidblogs.com/post/${post.slug}`;
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : `https://ubaidblogs.site/post/${post.slug}`;
   const encodedTitle = encodeURIComponent(post.title);
   const encodedUrl = encodeURIComponent(currentUrl);
   const citationHtml = `<a href="${currentUrl}" target="_blank" rel="noopener">${post.title} — UbaidBlogs</a>`;

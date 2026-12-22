@@ -6,7 +6,7 @@ import { db } from '@/lib/db';
 export const dynamic = 'force-dynamic';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.com').replace(/\/+$/, '');
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.site').replace(/\/+$/, '');
   const { posts } = db.getPosts({ status: 'published', limit: 1000 });
   const categories = db.getCategories();
 

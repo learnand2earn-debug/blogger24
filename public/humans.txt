@@ -1,8 +1,8 @@
 /* TEAM */
 Publication: UbaidBlogs
 Tagline: Knowledge • Technology • Success
-Site: https://ubaidblogs.com
-Contact: https://ubaidblogs.com/contact
+Site: https://ubaidblogs.site
+Contact: https://ubaidblogs.site/contact
 
 /* EDITORIAL FOCUS */
 Topics: Artificial Intelligence, Autonomous AI Agents, Next.js & Web Development, Technical & Programmatic SEO, Digital Marketing, Cybersecurity, Productivity.

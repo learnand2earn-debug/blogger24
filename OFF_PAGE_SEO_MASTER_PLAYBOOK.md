@@ -1,6 +1,6 @@
 # UbaidBlogs — Professional High-Level Off-Page SEO Master Playbook (2026)
 
-This playbook is tailored specifically for **UbaidBlogs** (`https://ubaidblogs.com`) and its **15 long-form pillar articles** (3,100+ words each) across **AI & Tools, Web Development, SEO, Digital Marketing, Technology, and Productivity**.
+This playbook is tailored specifically for **UbaidBlogs** (`https://ubaidblogs.site`) and its **15 long-form pillar articles** (3,100+ words each) across **AI & Tools, Web Development, SEO, Digital Marketing, Technology, and Productivity**.
 
 ---
 
@@ -17,11 +17,11 @@ Before building external backlinks, your site now includes enterprise-grade off-
 
 ## 2. Phase 1 (Week 1–2): Brand Entity & High-DA Foundational Profiles
 
-Create consistent profiles using the **exact same Name (`UbaidBlogs`), Bio, Gold 'U' Logo (`public/icon-512.png`), and Homepage URL (`https://ubaidblogs.com`)**. This connects your brand in Google's Knowledge Graph via `sameAs`:
+Create consistent profiles using the **exact same Name (`UbaidBlogs`), Bio, Gold 'U' Logo (`public/icon-512.png`), and Homepage URL (`https://ubaidblogs.site`)**. This connects your brand in Google's Knowledge Graph via `sameAs`:
 
 | Platform | Approx. DA | Link Type | Action |
 |---|---|---|---|
-| **GitHub Organization** (`github.com/ubaidblogs`) | 96 | Profile + README | Add `https://ubaidblogs.com` + link to your Next.js & Ollama guides in org README |
+| **GitHub Organization** (`github.com/ubaidblogs`) | 96 | Profile + README | Add `https://ubaidblogs.site` + link to your Next.js & Ollama guides in org README |
 | **LinkedIn Company Page** | 98 | Profile + Posts | Publish 2 weekly carousel summaries linking to articles |
 | **YouTube Channel** (`@ubaidblogs`) | 100 | Channel + Desc | Add website link in About + short 60s tutorial reels linking to guides |
 | **X / Twitter** (`@ubaidblogs`) | 94 | Bio + Threads | Turn each 3,000-word post into a 6-tweet thread with link in last reply |
@@ -40,16 +40,16 @@ Create consistent profiles using the **exact same Name (`UbaidBlogs`), Bio, Gold
 Syndicate your strongest technical pillars to **Dev.to**, **Hashnode**, and **Medium** — **ALWAYS** set the **Canonical URL** to your original `ubaidblogs.com/post/...` URL so 100% of SEO equity flows back to UbaidBlogs:
 
 1. **Dev.to & Hashnode Priority Posts:**
-   - `https://ubaidblogs.com/post/nextjs-full-stack-performance-optimization-masterclass`
-   - `https://ubaidblogs.com/post/deploy-local-open-source-llm-ollama-privacy-guide`
-   - `https://ubaidblogs.com/post/autonomous-ai-agents-business-automation-guide-2026`
-   - `https://ubaidblogs.com/post/zero-trust-cybersecurity-architecture-small-business`
+   - `https://ubaidblogs.site/post/nextjs-full-stack-performance-optimization-masterclass`
+   - `https://ubaidblogs.site/post/deploy-local-open-source-llm-ollama-privacy-guide`
+   - `https://ubaidblogs.site/post/autonomous-ai-agents-business-automation-guide-2026`
+   - `https://ubaidblogs.site/post/zero-trust-cybersecurity-architecture-small-business`
 2. **Medium & LinkedIn Articles Priority Posts:**
-   - `https://ubaidblogs.com/post/programmatic-seo-step-by-step-scale-organic-traffic`
-   - `https://ubaidblogs.com/post/google-helpful-content-algorithm-recovery-playbook`
-   - `https://ubaidblogs.com/post/semantic-internal-linking-mastery-topical-authority`
-   - `https://ubaidblogs.com/post/top-high-income-ai-skills-to-learn-no-code`
-   - `https://ubaidblogs.com/post/b2b-cold-email-deliverability-domain-warmup-guide`
+   - `https://ubaidblogs.site/post/programmatic-seo-step-by-step-scale-organic-traffic`
+   - `https://ubaidblogs.site/post/google-helpful-content-algorithm-recovery-playbook`
+   - `https://ubaidblogs.site/post/semantic-internal-linking-mastery-topical-authority`
+   - `https://ubaidblogs.site/post/top-high-income-ai-skills-to-learn-no-code`
+   - `https://ubaidblogs.site/post/b2b-cold-email-deliverability-domain-warmup-guide`
 
 ---
 
@@ -69,12 +69,12 @@ Pitch these specific guides as references to bloggers & editors because they are
 > I just read your article on **[Their Article Title]** — especially your breakdown of [specific point they made].
 >
 > We recently published a 3,000+ word technical playbook on **[Your Pillar Topic]** at **UbaidBlogs** covering [1–2 unique insights/benchmarks from your guide]:
-> `https://ubaidblogs.com/post/[your-slug]`
+> `https://ubaidblogs.site/post/[your-slug]`
 >
 > If you're updating that resource list, it might be a genuinely helpful reference for your readers. Either way, great work on the piece!
 >
 > Best,
-> Ubaid — UbaidBlogs (`https://ubaidblogs.com`)
+> Ubaid — UbaidBlogs (`https://ubaidblogs.site`)
 
 ### C. Digital PR & Journalist Backlinks (DR 60–90 Editorial Links — Free)
 Sign up as a Tech / AI / SEO expert on:
@@ -101,8 +101,8 @@ Never drop bare links on Reddit or Quora. Instead, give a **complete, genuinely 
 ## 6. Safe White-Hat Anchor Text Distribution Formula
 
 To avoid Google Penguin / Spam penalties, keep your backlink anchor profile natural:
-- **50% Branded:** `UbaidBlogs`, `UbaidBlogs.com`, `UbaidBlogs guide`
-- **20% Naked URL:** `https://ubaidblogs.com`, `https://ubaidblogs.com/post/...`
+- **50% Branded:** `UbaidBlogs`, `UbaidBlogs.site`, `UbaidBlogs guide`
+- **20% Naked URL:** `https://ubaidblogs.site`, `https://ubaidblogs.site/post/...`
 - **15% Generic:** `this guide`, `read more here`, `full tutorial`, `source`
 - **10% Partial Match:** `Next.js performance optimization guide`, `semantic internal linking tutorial`
 - **5% Exact Match (Max):** `programmatic SEO`, `autonomous AI agents`

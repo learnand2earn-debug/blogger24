@@ -123,7 +123,7 @@ export const initialPosts: Post[] = [
     isTrending: true,
     seoTitle: "Top 10 Free AI Tools You Must Try in 2026 | UbaidBlogs",
     seoDescription: "Discover the top 10 completely free AI tools in 2026 to automate workflows, accelerate coding, and create premium multimedia content.",
-    canonicalUrl: "https://ubaidblogs.com/post/top-10-free-ai-tools-you-must-try-in-2026",
+    canonicalUrl: "https://ubaidblogs.site/post/top-10-free-ai-tools-you-must-try-in-2026",
     content: `
 <h2>The Explosive Evolution of AI Tools in 2026</h2>
 <p>Artificial Intelligence has graduated from simple conversational chatbots into autonomous agentic copilots capable of executing complex multi-step workflows. Whether you are a programmer, content creator, SEO specialist, or student, modern free AI tools can multiply your output fivefold without costing a single dollar.</p>
@@ -220,7 +220,7 @@ ollama run deepseek-coder:6.7b</code></pre>
     isTrending: false,
     seoTitle: "Complete WordPress Beginner Guide 2026 | UbaidBlogs",
     seoDescription: "Step-by-step masterclass on building a professional WordPress website in 2026. Themes, block editor, security, and lightning-fast speed.",
-    canonicalUrl: "https://ubaidblogs.com/post/complete-wordpress-beginner-guide-2026",
+    canonicalUrl: "https://ubaidblogs.site/post/complete-wordpress-beginner-guide-2026",
     content: `
 <h2>Why WordPress Still Powers 43% of the Web in 2026</h2>
 <p>Despite the proliferation of modern static site generators and SaaS site builders, WordPress remains the undisputed king of web publishing. With the maturation of Full Site Editing (FSE), Block Themes, and the WordPress REST API, launching a dynamic site has never been more flexible.</p>
@@ -276,7 +276,7 @@ add_action('init', 'ubaid_register_block_styles');</code></pre>
     isTrending: true,
     seoTitle: "Advanced SEO Strategy for Higher Rankings 2026 | UbaidBlogs",
     seoDescription: "Proven technical and semantic SEO strategies to rank higher in Google search results and AI-generated snapshots in 2026.",
-    canonicalUrl: "https://ubaidblogs.com/post/advanced-seo-strategy-for-higher-rankings",
+    canonicalUrl: "https://ubaidblogs.site/post/advanced-seo-strategy-for-higher-rankings",
     content: `
 <h2>The Paradigm Shift in Search Engine Optimization</h2>
 <p>The traditional SEO playbook of keyword stuffing and generic backlink acquisition is dead. With Google's Search Generative Experience (SGE) and AI Overviews answering direct queries, publishers must pivot toward <strong>Information Gain</strong>, semantic entity relationships, and authoritativeness.</p>
@@ -333,7 +333,7 @@ add_action('init', 'ubaid_register_block_styles');</code></pre>
     isTrending: true,
     seoTitle: "How to Build an AI Chatbot for Your Website | UbaidBlogs",
     seoDescription: "Learn how to build and embed a smart RAG-powered chatbot on any website using Next.js, OpenAI API, and vector search.",
-    canonicalUrl: "https://ubaidblogs.com/post/how-to-build-an-ai-chatbot-for-your-website",
+    canonicalUrl: "https://ubaidblogs.site/post/how-to-build-an-ai-chatbot-for-your-website",
     content: `
 <h2>Why Every Website Needs an Intelligent AI Copilot</h2>
 <p>Static search boxes often fail users when they ask conversational questions. By connecting your blog articles, documentation, or product catalog to a vector database, your visitors can converse directly with your site's knowledge base.</p>
@@ -384,7 +384,7 @@ export async function generateAnswer(userQuery: string, context: string) {
     isTrending: true,
     seoTitle: "Best SEO Plugins for WordPress in 2026 | UbaidBlogs",
     seoDescription: "Compare the best WordPress SEO plugins of 2026. Detailed speed tests, schema markup support, and feature breakdowns.",
-    canonicalUrl: "https://ubaidblogs.com/post/best-seo-plugins-for-wordpress-in-2026",
+    canonicalUrl: "https://ubaidblogs.site/post/best-seo-plugins-for-wordpress-in-2026",
     content: `
 <h2>Choosing the Right SEO Tool for Your WordPress Site</h2>
 <p>An SEO plugin will not automatically rank your site, but it provides the essential technical foundation: XML sitemaps, JSON-LD schema graphs, Open Graph tags, and canonical URL enforcement.</p>
@@ -419,7 +419,7 @@ export async function generateAnswer(userQuery: string, context: string) {
     isTrending: false,
     seoTitle: "Next.js 14 App Router Production Best Practices | UbaidBlogs",
     seoDescription: "Architect resilient and blazingly fast Next.js applications using Server Components, Streaming, and Route Handlers.",
-    canonicalUrl: "https://ubaidblogs.com/post/nextjs-14-app-router-production-best-practices",
+    canonicalUrl: "https://ubaidblogs.site/post/nextjs-14-app-router-production-best-practices",
     content: `
 <h2>The Shift to React Server Components (RSC)</h2>
 <p>React Server Components represent the most significant paradigm shift in frontend architecture in a decade. By executing component logic exclusively on the server, you ship zero kilobytes of React bundle code for read-only UI segments.</p>

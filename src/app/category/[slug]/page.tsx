@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     title: `${category.name} Articles & Tutorials | UbaidBlogs`,
     description: category.description || `Browse the latest guides and tutorials in ${category.name} on UbaidBlogs.`,
     alternates: {
-      canonical: `https://ubaidblogs.com/category/${category.slug}`,
+      canonical: `https://ubaidblogs.site/category/${category.slug}`,
     },
   };
 }

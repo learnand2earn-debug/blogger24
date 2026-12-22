@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = post.seoTitle || `${post.title} | UbaidBlogs`;
   const description = post.seoDescription || post.excerpt;
-  const canonical = post.canonicalUrl || `https://ubaidblogs.com/post/${post.slug}`;
+  const canonical = post.canonicalUrl || `https://ubaidblogs.site/post/${post.slug}`;
 
   return {
     title,
@@ -118,21 +118,21 @@ export default function ArticleDetailPage({ params }: PageProps) {
       dateModified: post.updatedAt || post.publishedAt,
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': `https://ubaidblogs.com/post/${post.slug}`,
+        '@id': `https://ubaidblogs.site/post/${post.slug}`,
       },
       author: {
         '@type': 'Person',
         name: post.author.name,
         jobTitle: post.author.role,
-        url: 'https://ubaidblogs.com/about',
+        url: 'https://ubaidblogs.site/about',
       },
       publisher: {
         '@type': 'Organization',
         name: 'UbaidBlogs',
-        url: 'https://ubaidblogs.com',
+        url: 'https://ubaidblogs.site',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://ubaidblogs.com/icon-512.png',
+          url: 'https://ubaidblogs.site/icon-512.png',
           width: 512,
           height: 512,
         },
@@ -153,19 +153,19 @@ export default function ArticleDetailPage({ params }: PageProps) {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://ubaidblogs.com',
+          item: 'https://ubaidblogs.site',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: post.categoryName,
-          item: `https://ubaidblogs.com/category/${post.category}`,
+          item: `https://ubaidblogs.site/category/${post.category}`,
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: post.title,
-          item: `https://ubaidblogs.com/post/${post.slug}`,
+          item: `https://ubaidblogs.site/post/${post.slug}`,
         },
       ],
     },

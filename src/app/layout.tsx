@@ -16,7 +16,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ubaidblogs.com'),
+  metadataBase: new URL('https://ubaidblogs.site'),
   title: {
     default: 'UbaidBlogs — Knowledge • Technology • Success',
     template: '%s | UbaidBlogs'
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://ubaidblogs.com',
+    url: 'https://ubaidblogs.site',
     siteName: 'UbaidBlogs',
     title: 'UbaidBlogs — Learn New Skills, Grow Your Future',
     description: 'Discover the latest in AI, Web Development, SEO, Digital Marketing and technology tutorials.',
@@ -85,9 +85,9 @@ export const metadata: Metadata = {
     images: ['https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80'],
   },
   alternates: {
-    canonical: 'https://ubaidblogs.com',
+    canonical: 'https://ubaidblogs.site',
     types: {
-      'application/rss+xml': 'https://ubaidblogs.com/feed.xml',
+      'application/rss+xml': 'https://ubaidblogs.site/feed.xml',
     },
   },
 };
@@ -106,14 +106,14 @@ export default function RootLayout({
       '@type': 'Organization',
       name: 'UbaidBlogs',
       alternateName: 'Ubaid Blogs',
-      url: 'https://ubaidblogs.com',
+      url: 'https://ubaidblogs.site',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://ubaidblogs.com/icon-512.png',
+        url: 'https://ubaidblogs.site/icon-512.png',
         width: 512,
         height: 512,
       },
-      publishingPrinciples: 'https://ubaidblogs.com/about',
+      publishingPrinciples: 'https://ubaidblogs.site/about',
       knowsAbout: [
         'Artificial Intelligence',
         'Autonomous AI Agents',
@@ -127,7 +127,7 @@ export default function RootLayout({
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'editorial',
-        url: 'https://ubaidblogs.com/contact',
+        url: 'https://ubaidblogs.site/contact',
         availableLanguage: ['English'],
       },
       sameAs: [
@@ -142,10 +142,10 @@ export default function RootLayout({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'UbaidBlogs',
-      url: 'https://ubaidblogs.com',
+      url: 'https://ubaidblogs.site',
       potentialAction: {
         '@type': 'SearchAction',
-        target: 'https://ubaidblogs.com/search?q={search_term_string}',
+        target: 'https://ubaidblogs.site/search?q={search_term_string}',
         'query-input': 'required name=search_term_string',
       },
     },

@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const { posts } = db.getPosts({ status: 'published', limit: 30 });
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.com').replace(/\/+$/, '');
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.site').replace(/\/+$/, '');
 
   const rssItems = posts
     .map(
