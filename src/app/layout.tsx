@@ -28,6 +28,21 @@ export const metadata: Metadata = {
   authors: [{ name: 'UbaidBlogs Team' }],
   creator: 'UbaidBlogs',
   publisher: 'UbaidBlogs',
+  verification: {
+    google: 'j_-lcUGZ-95o4_DksQZx615LpMNOCePXJjDn0KtYbcI',
+  },
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: [{ url: '/favicon.ico' }],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   robots: {
     index: true,
     follow: true,
@@ -78,10 +93,50 @@ export default function RootLayout({
   const settings = db.getSettings();
   const adsterraConfig = mergeAdsterraConfig(settings.adsterra);
 
+  const globalSchemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'UbaidBlogs',
+      url: 'https://ubaidblogs.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://ubaidblogs.com/icon-512.png',
+        width: 512,
+        height: 512,
+      },
+      sameAs: [
+        settings.socialLinks.facebook,
+        settings.socialLinks.youtube,
+        settings.socialLinks.twitter,
+        settings.socialLinks.linkedin,
+        settings.socialLinks.instagram,
+      ].filter(Boolean),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'UbaidBlogs',
+      url: 'https://ubaidblogs.com',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://ubaidblogs.com/search?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ];
+
   return (
     <html lang="en" className="dark">
       <head>
         <link rel="alternate" type="application/rss+xml" title="UbaidBlogs RSS Feed" href="/feed.xml" />
+        {globalSchemas.map((schema, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          />
+        ))}
       </head>
       <body className="bg-[#07090D] text-[#F5F7FA] min-h-screen flex flex-col antialiased selection:bg-[#FFD21F]/30 selection:text-[#FFD21F]">
         <AdsterraProvider config={adsterraConfig}>

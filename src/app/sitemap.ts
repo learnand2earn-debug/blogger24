@@ -1,22 +1,39 @@
 import { MetadataRoute } from 'next';
 import { db } from '@/lib/db';
 
+// Force dynamic generation so every newly published post, category, or tag
+// appears immediately in /sitemap.xml for Google Search Console.
+export const dynamic = 'force-dynamic';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://ubaidblogs.com';
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.com').replace(/\/+$/, '');
   const { posts } = db.getPosts({ status: 'published', limit: 1000 });
   const categories = db.getCategories();
+
+  // Collect all unique tag slugs from published posts
+  const tagSlugs = new Set<string>();
+  for (const post of posts) {
+    for (const tag of post.tags || []) {
+      const slug = tag.toLowerCase().trim().replace(/\s+/g, '-');
+      if (slug) tagSlugs.add(slug);
+    }
+  }
+
+  const latestPostDate = posts.length > 0
+    ? new Date(posts[0].updatedAt || posts[0].publishedAt)
+    : new Date();
 
   // Static routes
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: latestPostDate,
       changeFrequency: 'daily',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/categories`,
-      lastModified: new Date(),
+      lastModified: latestPostDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -55,9 +72,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Category routes
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => ({
     url: `${baseUrl}/category/${cat.slug}`,
-    lastModified: new Date(),
+    lastModified: latestPostDate,
     changeFrequency: 'weekly',
     priority: 0.8,
+  }));
+
+  // Tag routes
+  const tagRoutes: MetadataRoute.Sitemap = Array.from(tagSlugs).map((slug) => ({
+    url: `${baseUrl}/tag/${slug}`,
+    lastModified: latestPostDate,
+    changeFrequency: 'weekly',
+    priority: 0.6,
   }));
 
   // Post routes
@@ -68,6 +93,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...postRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...tagRoutes, ...postRoutes];
 }
-

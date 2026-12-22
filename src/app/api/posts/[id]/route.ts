@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
 import { isAdminAuthenticated } from '@/lib/auth';
 
@@ -41,6 +42,12 @@ export async function PUT(
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
 
+    revalidatePath('/');
+    revalidatePath('/sitemap.xml');
+    revalidatePath('/feed.xml');
+    revalidatePath('/categories');
+    revalidatePath(`/category/${updated.category}`);
+    revalidatePath(`/post/${updated.slug}`);
     return NextResponse.json({ success: true, post: updated });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to update post' }, { status: 500 });
@@ -62,6 +69,10 @@ export async function DELETE(
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
     }
 
+    revalidatePath('/');
+    revalidatePath('/sitemap.xml');
+    revalidatePath('/feed.xml');
+    revalidatePath('/categories');
     return NextResponse.json({ success: true, message: 'Post deleted successfully' });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to delete post' }, { status: 500 });

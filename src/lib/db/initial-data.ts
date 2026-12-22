@@ -15,7 +15,7 @@ export const initialSettings: SiteSettings = {
     instagram: "https://instagram.com/ubaidblogs",
     github: "https://github.com/ubaidblogs"
   },
-  googleVerification: "google-site-verification-code-sample",
+  googleVerification: "j_-lcUGZ-95o4_DksQZx615LpMNOCePXJjDn0KtYbcI",
   allowComments: true,
   allowNewsletter: true,
   adsterra: DEFAULT_ADSTERRA_CONFIG,

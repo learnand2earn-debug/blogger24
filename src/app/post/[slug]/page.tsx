@@ -132,7 +132,9 @@ export default function ArticleDetailPage({ params }: PageProps) {
         url: 'https://ubaidblogs.com',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://ubaidblogs.com/favicon.ico',
+          url: 'https://ubaidblogs.com/icon-512.png',
+          width: 512,
+          height: 512,
         },
       },
       keywords: post.tags?.join(', ') || '',

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
 import { isAdminAuthenticated } from '@/lib/auth';
 
@@ -56,6 +57,12 @@ export async function POST(request: Request) {
     }
 
     const post = db.createPost(body);
+    revalidatePath('/');
+    revalidatePath('/sitemap.xml');
+    revalidatePath('/feed.xml');
+    revalidatePath('/categories');
+    revalidatePath(`/category/${post.category}`);
+    revalidatePath(`/post/${post.slug}`);
     return NextResponse.json({ success: true, post }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to create post' }, { status: 500 });

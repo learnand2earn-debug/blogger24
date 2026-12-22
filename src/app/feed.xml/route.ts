@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   const { posts } = db.getPosts({ status: 'published', limit: 30 });
-  const baseUrl = 'https://ubaidblogs.com';
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ubaidblogs.com').replace(/\/+$/, '');
 
   const rssItems = posts
     .map(
