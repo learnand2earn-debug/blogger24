@@ -7,6 +7,12 @@ import { db } from '@/lib/db';
 import { ArticleCard } from '@/components/blog/ArticleCard';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { ArticleInteractive } from '@/components/blog/ArticleInteractive';
+import {
+  AdsterraBanner,
+  AdsterraNativeBanner,
+  AdsterraSmartlinkBanner,
+  ResponsiveAdBanner,
+} from '@/components/ads/AdsterraBanner';
 
 interface PageProps {
   params: { slug: string };
@@ -196,6 +202,17 @@ export default function ArticleDetailPage({ params }: PageProps) {
     year: 'numeric'
   });
 
+  // Split article HTML into two halves so we can inject a mid-article ad cleanly
+  const paragraphs = modifiedContent.split('</p>');
+  const hasMidSplit = paragraphs.length >= 6;
+  const midIndex = Math.floor(paragraphs.length / 2);
+  const firstHalfContent = hasMidSplit
+    ? paragraphs.slice(0, midIndex).join('</p>') + '</p>'
+    : modifiedContent;
+  const secondHalfContent = hasMidSplit
+    ? paragraphs.slice(midIndex).join('</p>')
+    : '';
+
   return (
     <>
       {schemas.map((schema, index) => (
@@ -316,7 +333,10 @@ export default function ArticleDetailPage({ params }: PageProps) {
               {/* Interactive Module: Table of Contents & Sharing */}
               <ArticleInteractive post={post} headings={headings} />
 
-              {/* Main Content Body */}
+              {/* Top-of-Article Responsive Ad Banner (728x90 / 468x60 / 320x50) */}
+              <ResponsiveAdBanner />
+
+              {/* Main Content Body (First Half) */}
               <div
                 className="article-body prose prose-invert max-w-none text-gray-300 leading-relaxed
                   prose-headings:text-white prose-headings:font-black prose-headings:tracking-tight
@@ -333,8 +353,49 @@ export default function ArticleDetailPage({ params }: PageProps) {
                   prose-table:w-full prose-table:border-collapse prose-table:my-6
                   prose-th:bg-[#141824] prose-th:p-3 prose-th:text-left prose-th:text-xs prose-th:font-bold prose-th:text-white prose-th:border prose-th:border-[#222C3F]
                   prose-td:p-3 prose-td:text-xs prose-td:border prose-td:border-[#222C3F] prose-td:bg-[#0D111A]"
-                dangerouslySetInnerHTML={{ __html: modifiedContent }}
+                dangerouslySetInnerHTML={{ __html: firstHalfContent }}
               />
+
+              {/* Mid-Article Adsterra 300x250 + Smartlink */}
+              {hasMidSplit && (
+                <div className="my-2 flex flex-col gap-5">
+                  <AdsterraBanner size="300x250" />
+                  <AdsterraSmartlinkBanner
+                    variant="in-article"
+                    title="Featured Partner Resource"
+                    description="Discover recommended tools and curated offers while you read."
+                    ctaText="Check It Out"
+                  />
+                </div>
+              )}
+
+              {/* Main Content Body (Second Half) */}
+              {secondHalfContent && (
+                <div
+                  className="article-body prose prose-invert max-w-none text-gray-300 leading-relaxed
+                    prose-headings:text-white prose-headings:font-black prose-headings:tracking-tight
+                    prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:border-b prose-h2:border-[#1E2536] prose-h2:pb-2
+                    prose-h3:text-xl sm:prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-3 prose-h3:text-[#FFD21F]
+                    prose-p:text-base prose-p:mb-5 prose-p:leading-relaxed
+                    prose-a:text-[#FFD21F] prose-a:underline hover:prose-a:text-[#FFE047]
+                    prose-ul:list-disc prose-ul:ml-6 prose-ul:mb-5
+                    prose-ol:list-decimal prose-ol:ml-6 prose-ol:mb-5
+                    prose-li:mb-2
+                    prose-blockquote:border-l-4 prose-blockquote:border-[#FFD21F] prose-blockquote:bg-[#111624] prose-blockquote:p-4 prose-blockquote:rounded-r-xl prose-blockquote:italic prose-blockquote:my-6
+                    prose-pre:bg-[#0B0E14] prose-pre:border prose-pre:border-[#1E2536] prose-pre:rounded-xl prose-pre:p-4 prose-pre:my-6
+                    prose-code:text-[#FFD21F] prose-code:font-mono prose-code:text-sm
+                    prose-table:w-full prose-table:border-collapse prose-table:my-6
+                    prose-th:bg-[#141824] prose-th:p-3 prose-th:text-left prose-th:text-xs prose-th:font-bold prose-th:text-white prose-th:border prose-th:border-[#222C3F]
+                    prose-td:p-3 prose-td:text-xs prose-td:border prose-td:border-[#222C3F] prose-td:bg-[#0D111A]"
+                  dangerouslySetInnerHTML={{ __html: secondHalfContent }}
+                />
+              )}
+
+              {/* End-of-Article Native Banner & Leaderboard */}
+              <div className="flex flex-col gap-5 pt-4">
+                <AdsterraNativeBanner />
+                <ResponsiveAdBanner />
+              </div>
 
               {/* Tags List */}
               {post.tags && post.tags.length > 0 && (

@@ -6,6 +6,11 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { CategoryShortcuts } from '@/components/home/CategoryShortcuts';
 import { ArticleCard } from '@/components/blog/ArticleCard';
 import { Sidebar } from '@/components/layout/Sidebar';
+import {
+  ResponsiveAdBanner,
+  AdsterraNativeBanner,
+  AdsterraSmartlinkBanner,
+} from '@/components/ads/AdsterraBanner';
 
 export const revalidate = 60; // ISR cache revalidation every minute
 
@@ -42,6 +47,11 @@ export default function HomePage() {
       {/* 2. Category Shortcuts Bar */}
       <CategoryShortcuts />
 
+      {/* Top Leaderboard Ad Slot (728x90 / 468x60 / 320x50) */}
+      <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 pt-6">
+        <ResponsiveAdBanner />
+      </div>
+
       {/* 3. Main Content Area */}
       <main className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-10">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 w-full">
@@ -77,6 +87,9 @@ export default function HomePage() {
               </div>
             </section>
 
+            {/* Adsterra Native Banner between Featured & Latest */}
+            <AdsterraNativeBanner />
+
             {/* --- Section B: Latest Articles --- */}
             <section id="latest">
               <div className="flex items-center justify-between mb-6 pb-2 border-b border-[#1A2230]">
@@ -103,6 +116,16 @@ export default function HomePage() {
                 ))}
               </div>
             </section>
+
+            {/* Adsterra Banner + Smartlink between Latest & Trending */}
+            <div className="flex flex-col gap-5">
+              <ResponsiveAdBanner />
+              <AdsterraSmartlinkBanner
+                title="Recommended AI & Developer Deals"
+                description="Check out curated partner tools and exclusive offers selected for UbaidBlogs readers."
+                ctaText="View Offer"
+              />
+            </div>
 
             {/* --- Section C: Trending Now --- */}
             <section id="trending">

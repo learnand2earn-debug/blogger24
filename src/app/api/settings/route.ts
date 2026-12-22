@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { db } from '@/lib/db';
 import { isAdminAuthenticated } from '@/lib/auth';
 
@@ -20,6 +21,7 @@ export async function PUT(request: Request) {
 
     const body = await request.json();
     const updated = db.updateSettings(body);
+    revalidatePath('/', 'layout');
     return NextResponse.json({ success: true, settings: updated });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to update settings' }, { status: 500 });

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { Category, Comment, ContactMessage, NewsletterSubscriber, Post, SiteSettings, Tag } from '@/types';
 import { initialCategories, initialPosts, initialSettings, initialTags } from './initial-data';
+import { mergeAdsterraConfig } from '@/lib/adsterra';
 
 interface DatabaseSchema {
   settings: SiteSettings;
@@ -312,12 +313,22 @@ export const db = {
   // Settings
   getSettings(): SiteSettings {
     const data = loadDatabase();
-    return data.settings;
+    return {
+      ...data.settings,
+      adsterra: mergeAdsterraConfig(data.settings.adsterra),
+    };
   },
 
   updateSettings(updates: Partial<SiteSettings>): SiteSettings {
     const data = loadDatabase();
-    data.settings = { ...data.settings, ...updates };
+    data.settings = {
+      ...data.settings,
+      ...updates,
+      adsterra: mergeAdsterraConfig({
+        ...data.settings.adsterra,
+        ...(updates.adsterra || {}),
+      }),
+    };
     saveDatabase(data);
     return data.settings;
   },

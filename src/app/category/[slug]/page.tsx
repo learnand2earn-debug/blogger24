@@ -5,6 +5,11 @@ import type { Metadata } from 'next';
 import { db } from '@/lib/db';
 import { ArticleCard } from '@/components/blog/ArticleCard';
 import { Sidebar } from '@/components/layout/Sidebar';
+import {
+  ResponsiveAdBanner,
+  AdsterraNativeBanner,
+  AdsterraSmartlinkBanner,
+} from '@/components/ads/AdsterraBanner';
 import { FolderOpen, ArrowLeft, Home, ChevronRight } from 'lucide-react';
 
 interface CategoryPageProps {
@@ -92,6 +97,9 @@ export default function CategoryArchivePage({ params, searchParams }: CategoryPa
         {/* Content & Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-8 flex flex-col gap-6">
+            {/* Top Category Ad Banner */}
+            <ResponsiveAdBanner />
+
             {/* Sorting Toolbar */}
             <div className="flex items-center justify-between pb-3 border-b border-[#1A2230] text-xs">
               <span className="text-gray-400">
@@ -137,6 +145,10 @@ export default function CategoryArchivePage({ params, searchParams }: CategoryPa
                 </Link>
               </div>
             )}
+
+            {/* Bottom Category Native Banner & Smartlink */}
+            <AdsterraNativeBanner />
+            <AdsterraSmartlinkBanner />
           </div>
 
           {/* Sidebar */}

@@ -102,6 +102,21 @@ export interface Comment {
   approved: boolean;
 }
 
+export interface AdsterraConfig {
+  enabled: boolean;
+  domainId: string;
+  smartlinkUrl: string;
+  popunderScript: string;
+  socialBarScript: string;
+  nativeBannerCode: string;
+  banner728x90: string;
+  banner468x60: string;
+  banner320x50: string;
+  banner300x250: string;
+  banner160x600: string;
+  banner160x300: string;
+}
+
 export interface SiteSettings {
   siteName: string;
   tagline: string;
@@ -119,4 +134,5 @@ export interface SiteSettings {
   googleVerification?: string;
   allowComments: boolean;
   allowNewsletter: boolean;
+  adsterra?: AdsterraConfig;
 }

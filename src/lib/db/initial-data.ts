@@ -1,4 +1,5 @@
 import { Category, Post, SiteSettings, Tag } from '@/types';
+import { DEFAULT_ADSTERRA_CONFIG } from '@/lib/adsterra';
 
 export const initialSettings: SiteSettings = {
   siteName: "UbaidBlogs",
@@ -17,6 +18,7 @@ export const initialSettings: SiteSettings = {
   googleVerification: "google-site-verification-code-sample",
   allowComments: true,
   allowNewsletter: true,
+  adsterra: DEFAULT_ADSTERRA_CONFIG,
 };
 
 export const initialCategories: Category[] = [

@@ -2,6 +2,11 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { db } from '@/lib/db';
+import { mergeAdsterraConfig } from '@/lib/adsterra';
+import { AdsterraProvider } from '@/components/ads/AdsterraContext';
+import { AdsterraGlobalScripts } from '@/components/ads/AdsterraGlobalScripts';
+import { ResponsiveAdBanner } from '@/components/ads/AdsterraBanner';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ubaidblogs.com'),
@@ -70,17 +75,26 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const settings = db.getSettings();
+  const adsterraConfig = mergeAdsterraConfig(settings.adsterra);
+
   return (
     <html lang="en" className="dark">
       <head>
         <link rel="alternate" type="application/rss+xml" title="UbaidBlogs RSS Feed" href="/feed.xml" />
       </head>
       <body className="bg-[#07090D] text-[#F5F7FA] min-h-screen flex flex-col antialiased selection:bg-[#FFD21F]/30 selection:text-[#FFD21F]">
-        <Header />
-        <div className="flex-1">
-          {children}
-        </div>
-        <Footer />
+        <AdsterraProvider config={adsterraConfig}>
+          <AdsterraGlobalScripts />
+          <Header />
+          <div className="flex-1">
+            {children}
+          </div>
+          <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-4">
+            <ResponsiveAdBanner />
+          </div>
+          <Footer />
+        </AdsterraProvider>
       </body>
     </html>
   );

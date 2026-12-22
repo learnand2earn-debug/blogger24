@@ -15,6 +15,10 @@ import {
 import { Category, Post } from '@/types';
 import { NewsletterWidget } from '@/components/common/NewsletterWidget';
 import {
+  AdsterraBanner,
+  AdsterraSmartlinkBanner,
+} from '@/components/ads/AdsterraBanner';
+import {
   FacebookIcon,
   YoutubeIcon,
   TwitterIcon,
@@ -119,6 +123,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <NewsletterWidget variant="sidebar" />
       </div>
 
+      {/* Adsterra 300x250 Medium Rectangle */}
+      <AdsterraBanner size="300x250" />
+
       {/* 3. Popular Categories Box */}
       <div className="rounded-2xl bg-[#11151F] border border-[#1C2333] p-5 shadow-lg shadow-black/40">
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#1C2333]">
@@ -156,6 +163,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
           })}
         </div>
       </div>
+
+      {/* Adsterra Smartlink Sponsored Card */}
+      <AdsterraSmartlinkBanner
+        variant="sidebar"
+        title="Trending Tech Picks & Partner Offers"
+        description="Handpicked tools and featured deals for developers, creators, and marketers."
+        ctaText="Explore Deals"
+      />
+
+      {/* Adsterra 160x300 Half Skyscraper */}
+      <AdsterraBanner size="160x300" />
 
       {/* 4. Trending / Recent Articles Box */}
       {recentPosts.length > 0 && (
@@ -195,6 +213,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
         </div>
       )}
+
+      {/* Adsterra 160x600 Wide Skyscraper */}
+      <AdsterraBanner size="160x600" />
     </aside>
   );
 };
