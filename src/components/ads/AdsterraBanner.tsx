@@ -146,20 +146,26 @@ export const AdsterraNativeBanner: React.FC<AdsterraNativeBannerProps> = ({ clas
     temp.innerHTML = config.nativeBannerCode.trim();
 
     const nodes = Array.from(temp.childNodes);
+    const scriptNodes: HTMLScriptElement[] = [];
+
+    // Mount container divs first so the container element exists before the script runs
     for (const node of nodes) {
       if (node.nodeName.toLowerCase() === 'script') {
-        const orig = node as HTMLScriptElement;
-        const script = document.createElement('script');
-        for (const attr of Array.from(orig.attributes)) {
-          script.setAttribute(attr.name, attr.value);
-        }
-        if (!orig.src && orig.textContent) {
-          script.textContent = orig.textContent;
-        }
-        host.appendChild(script);
+        scriptNodes.push(node as HTMLScriptElement);
       } else {
         host.appendChild(node.cloneNode(true));
       }
+    }
+
+    for (const orig of scriptNodes) {
+      const script = document.createElement('script');
+      for (const attr of Array.from(orig.attributes)) {
+        script.setAttribute(attr.name, attr.value);
+      }
+      if (!orig.src && orig.textContent) {
+        script.textContent = orig.textContent;
+      }
+      host.appendChild(script);
     }
 
     return () => {

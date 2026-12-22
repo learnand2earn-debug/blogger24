@@ -7,13 +7,18 @@ import { useAdsterra } from './AdsterraContext';
  * Extracts <script> tags (or a bare script URL) and appends them to document.body / head.
  * Returns a cleanup function that removes the injected script nodes on unmount.
  */
-function injectRawScriptSnippet(snippet: string, markerId: string): () => void {
+function injectRawScriptSnippet(
+  snippet: string,
+  markerId: string,
+  target: 'head' | 'body' = 'body'
+): () => void {
   const trimmed = snippet.trim();
   if (!trimmed) return () => {};
 
   const existing = document.querySelectorAll(`[data-adsterra-unit="${markerId}"]`);
   if (existing.length > 0) return () => {};
 
+  const mountTarget = target === 'head' ? document.head : document.body;
   const createdNodes: HTMLElement[] = [];
 
   // Case 1: User pasted a bare URL like //pl12345.effectivegatecpm.com/.../invoke.js or https://...
@@ -23,7 +28,7 @@ function injectRawScriptSnippet(snippet: string, markerId: string): () => void {
     script.async = true;
     script.setAttribute('data-cfasync', 'false');
     script.setAttribute('data-adsterra-unit', markerId);
-    document.body.appendChild(script);
+    mountTarget.appendChild(script);
     createdNodes.push(script);
   } else {
     // Case 2: User pasted full HTML snippet with one or more <script> tags
@@ -40,7 +45,7 @@ function injectRawScriptSnippet(snippet: string, markerId: string): () => void {
         script.textContent = orig.textContent;
       }
       script.setAttribute('data-adsterra-unit', markerId);
-      document.body.appendChild(script);
+      mountTarget.appendChild(script);
       createdNodes.push(script);
     }
   }
@@ -53,7 +58,7 @@ function injectRawScriptSnippet(snippet: string, markerId: string): () => void {
 }
 
 /**
- * Loads global Adsterra scripts (Popunder & Social Bar) on public routes.
+ * Loads global Adsterra scripts (Popunder in <head> & Social Bar in <body>) on public routes.
  * Automatically disabled on /admin routes.
  */
 export function AdsterraGlobalScripts() {
@@ -65,11 +70,11 @@ export function AdsterraGlobalScripts() {
     const cleanups: Array<() => void> = [];
 
     if (config.popunderScript?.trim()) {
-      cleanups.push(injectRawScriptSnippet(config.popunderScript, 'popunder'));
+      cleanups.push(injectRawScriptSnippet(config.popunderScript, 'popunder', 'head'));
     }
 
     if (config.socialBarScript?.trim()) {
-      cleanups.push(injectRawScriptSnippet(config.socialBarScript, 'social-bar'));
+      cleanups.push(injectRawScriptSnippet(config.socialBarScript, 'social-bar', 'body'));
     }
 
     return () => {
