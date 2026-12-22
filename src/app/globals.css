@@ -12,6 +12,8 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 body {
@@ -19,7 +21,16 @@ body {
   background-color: #07090D;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   overflow-x: hidden;
+  max-width: 100vw;
   min-height: 100vh;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom modern dark scrollbar */
@@ -103,6 +114,25 @@ body {
   margin-bottom: 0.5rem;
 }
 
+/* Mobile & Desktop Responsive Article Body */
+.article-body {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+
+.article-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.article-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* Generative Engine Optimization Data Tables */
 .article-body table {
   width: 100%;
@@ -111,6 +141,15 @@ body {
   font-size: 0.875rem;
   border-radius: 0.5rem;
   overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .article-body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
 }
 
 .article-body th {

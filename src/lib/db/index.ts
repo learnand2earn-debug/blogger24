@@ -187,13 +187,26 @@ export const db = {
     return data.posts.find(p => p.id === id) || null;
   },
 
-  incrementViews(idOrSlug: string): void {
+  incrementViews(idOrSlug: string): number {
     const data = loadDatabase();
     const post = data.posts.find(p => p.id === idOrSlug || p.slug === idOrSlug);
     if (post) {
       post.views = (post.views || 0) + 1;
       saveDatabase(data);
+      return post.views;
     }
+    return 0;
+  },
+
+  resetAllViews(): number {
+    const data = loadDatabase();
+    let count = 0;
+    for (const post of data.posts) {
+      post.views = 0;
+      count++;
+    }
+    saveDatabase(data);
+    return count;
   },
 
   createPost(newPostData: Partial<Post>): Post {

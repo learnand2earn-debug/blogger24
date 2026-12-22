@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -7,6 +7,13 @@ import { mergeAdsterraConfig } from '@/lib/adsterra';
 import { AdsterraProvider } from '@/components/ads/AdsterraContext';
 import { AdsterraGlobalScripts } from '@/components/ads/AdsterraGlobalScripts';
 import { ResponsiveAdBanner } from '@/components/ads/AdsterraBanner';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#07090D',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ubaidblogs.com'),
@@ -138,11 +145,11 @@ export default function RootLayout({
           />
         ))}
       </head>
-      <body className="bg-[#07090D] text-[#F5F7FA] min-h-screen flex flex-col antialiased selection:bg-[#FFD21F]/30 selection:text-[#FFD21F]">
+      <body className="bg-[#07090D] text-[#F5F7FA] min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-[#FFD21F]/30 selection:text-[#FFD21F]">
         <AdsterraProvider config={adsterraConfig}>
           <AdsterraGlobalScripts />
           <Header />
-          <div className="flex-1">
+          <div className="flex-1 w-full overflow-x-hidden">
             {children}
           </div>
           <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-4">

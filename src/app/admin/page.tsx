@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { isAdminAuthenticated } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { LiveViewsCard } from '@/components/admin/LiveViewsCard';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,13 +42,6 @@ export default async function AdminDashboardOverview() {
       icon: FileText,
       color: '#FFD21F',
       change: `${draftCount} drafts awaiting`
-    },
-    {
-      label: 'Total Views',
-      value: totalViews.toLocaleString(),
-      icon: Eye,
-      color: '#168CFF',
-      change: 'Real visitor impressions'
     },
     {
       label: 'Subscribers',
@@ -90,8 +84,39 @@ export default async function AdminDashboardOverview() {
       </div>
 
       {/* 4 Stat Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {stats.map((stat) => {
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {/* Published Posts */}
+        {(() => {
+          const stat = stats[0];
+          const Icon = stat.icon;
+          return (
+            <div className="p-5 rounded-2xl bg-[#111622] border border-[#1C2538] flex flex-col justify-between shadow-lg">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-semibold text-gray-400">{stat.label}</span>
+                <div
+                  className="w-8 h-8 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: `${stat.color}15`, color: stat.color }}
+                >
+                  <Icon className="w-4 h-4" />
+                </div>
+              </div>
+              <div>
+                <span className="text-2xl sm:text-3xl font-black text-white tracking-tight block mb-1">
+                  {stat.value}
+                </span>
+                <span className="text-[11px] text-gray-500 font-medium">
+                  {stat.change}
+                </span>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* Live Real-Time Views Card with Reset to 0 */}
+        <LiveViewsCard initialViews={totalViews} />
+
+        {/* Subscribers & Inquiries */}
+        {stats.slice(1).map((stat) => {
           const Icon = stat.icon;
           return (
             <div

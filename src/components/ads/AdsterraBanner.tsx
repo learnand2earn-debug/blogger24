@@ -58,13 +58,13 @@ export const AdsterraBanner: React.FC<AdsterraBannerProps> = ({
 </html>`;
 
   return (
-    <div className={`w-full flex flex-col items-center justify-center ${className}`}>
+    <div className={`w-full max-w-full flex flex-col items-center justify-center overflow-hidden ${className}`}>
       <span className="text-[10px] uppercase tracking-widest text-gray-500 mb-1.5 select-none">
         {label}
       </span>
       <div
-        className="overflow-hidden rounded-xl border border-[#1C2333] bg-[#0B0F17] shadow-md flex items-center justify-center max-w-full"
-        style={{ width: `${width}px`, minHeight: `${height}px` }}
+        className="overflow-x-auto no-scrollbar rounded-xl border border-[#1C2333] bg-[#0B0F17] shadow-md flex items-center justify-center max-w-full"
+        style={{ width: `${width}px`, maxWidth: '100%', minHeight: `${height}px` }}
       >
         <iframe
           title={`Adsterra ${size}`}

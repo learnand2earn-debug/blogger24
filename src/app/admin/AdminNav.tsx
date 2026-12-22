@@ -103,6 +103,28 @@ export const AdminNav: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Mobile & Tablet Horizontal Scrollable Admin Navigation */}
+      <div className="md:hidden border-t border-[#161E2E] px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = pathname === item.href || (item.href !== '/admin' && pathname.startsWith(item.href));
+          return (
+            <Link
+              key={item.label}
+              href={item.href}
+              className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                isActive
+                  ? 'bg-[#FFD21F] text-black shadow-[0_0_10px_rgba(255,210,31,0.3)]'
+                  : 'text-gray-300 bg-[#121722] hover:text-white'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{item.label}</span>
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 };
