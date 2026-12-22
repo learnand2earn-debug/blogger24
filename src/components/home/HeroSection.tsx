@@ -5,12 +5,12 @@ import { HeroIllustration } from './HeroIllustration';
 
 export const HeroSection: React.FC = () => {
   return (
-    <section className="relative w-full overflow-hidden pt-8 pb-14 lg:py-16 bg-gradient-to-b from-[#07090D] via-[#0B0F17] to-[#07090D] border-b border-[#161D2B]">
+    <section className="relative w-full overflow-hidden pt-6 pb-10 sm:pt-8 sm:pb-14 lg:py-16 bg-gradient-to-b from-[#07090D] via-[#0B0F17] to-[#07090D] border-b border-[#161D2B]">
       {/* Ambient background animated aurora glow effects */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#FFD21F]/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-aurora" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#168CFF]/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-aurora" style={{ animationDelay: '4s' }} />
+      <div className="absolute top-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[#FFD21F]/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-aurora" />
+      <div className="absolute bottom-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-[#168CFF]/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-aurora" style={{ animationDelay: '4s' }} />
 
-      <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+      <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center w-full">
           
           {/* Left Column: Headline, Badge, Description, CTAs */}
@@ -35,10 +35,10 @@ export const HeroSection: React.FC = () => {
             </p>
 
             {/* Action Buttons with rich interactive animations */}
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
               <Link
                 href="#featured"
-                className="shimmer-sweep group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFD21F] text-black font-extrabold text-sm sm:text-base hover:bg-[#FFE047] hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_20px_rgba(255,210,31,0.4)] hover:shadow-[0_0_30px_rgba(255,210,31,0.6)]"
+                className="shimmer-sweep group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FFD21F] text-black font-extrabold text-sm sm:text-base hover:bg-[#FFE047] hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_20px_rgba(255,210,31,0.4)] hover:shadow-[0_0_30px_rgba(255,210,31,0.6)]"
               >
                 <span>Explore Blog</span>
                 <ArrowRight className="w-4 h-4 font-bold transition-transform group-hover:translate-x-1" />
@@ -46,7 +46,7 @@ export const HeroSection: React.FC = () => {
 
               <a
                 href="#newsletter"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#131722]/80 hover:bg-[#1C2333] border border-[#2B354A] hover:border-[#FFD21F]/60 text-white font-semibold text-sm sm:text-base hover:scale-105 active:scale-95 transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(255,210,31,0.2)]"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#131722]/80 hover:bg-[#1C2333] border border-[#2B354A] hover:border-[#FFD21F]/60 text-white font-semibold text-sm sm:text-base hover:scale-105 active:scale-95 transition-all duration-300 shadow-md hover:shadow-[0_0_15px_rgba(255,210,31,0.2)]"
               >
                 <Bell className="w-4 h-4 text-[#FFD21F] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
                 <span>Subscribe Now</span>
@@ -55,7 +55,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Right Column: Hero Illustration (Workspace, Laptop, Robot) */}
-          <div className="lg:col-span-5 xl:col-span-6 2xl:col-span-5 flex justify-end items-center z-10 w-full">
+          <div className="lg:col-span-5 xl:col-span-6 2xl:col-span-5 flex justify-center lg:justify-end items-center z-10 w-full">
             <HeroIllustration />
           </div>
 

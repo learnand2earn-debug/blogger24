@@ -228,7 +228,7 @@ export default function ArticleDetailPage({ params }: PageProps) {
       <div className="w-full bg-[#07090D] min-h-screen">
         {/* Breadcrumbs Navigation */}
         <div className="bg-[#0A0E16] border-b border-[#161D2B] py-3">
-          <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+          <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-gray-400 overflow-x-auto no-scrollbar">
               <Link href="/" className="hover:text-[#FFD21F] flex items-center gap-1">
                 <Home className="w-3.5 h-3.5" />
@@ -245,7 +245,7 @@ export default function ArticleDetailPage({ params }: PageProps) {
         </div>
 
         {/* Article Container */}
-        <main className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-10">
+        <main className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-8 sm:py-10">
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 w-full">
             
             {/* Article Main Column */}

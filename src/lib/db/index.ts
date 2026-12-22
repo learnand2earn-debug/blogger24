@@ -132,10 +132,17 @@ export const db = {
       filtered = filtered.filter(p => p.category.toLowerCase() === catLower);
     }
 
-    // Tag filter
+    // Tag filter (matches both raw slug and XML-safe alphanumeric slug)
     if (options.tag) {
       const tagLower = options.tag.toLowerCase();
-      filtered = filtered.filter(p => p.tags.some(t => t.toLowerCase().replace(/\s+/g, '-') === tagLower || t.toLowerCase() === tagLower));
+      filtered = filtered.filter(p =>
+        p.tags.some(t => {
+          const lower = t.toLowerCase();
+          const hyphenSlug = lower.replace(/\s+/g, '-');
+          const safeSlug = lower.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+          return lower === tagLower || hyphenSlug === tagLower || safeSlug === tagLower;
+        })
+      );
     }
 
     // Search filter

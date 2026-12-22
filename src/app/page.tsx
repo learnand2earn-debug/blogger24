@@ -48,12 +48,12 @@ export default function HomePage() {
       <CategoryShortcuts />
 
       {/* Top Leaderboard Ad Slot (728x90 / 468x60 / 320x50) */}
-      <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 pt-6">
+      <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 pt-5 sm:pt-6">
         <ResponsiveAdBanner />
       </div>
 
       {/* 3. Main Content Area */}
-      <main className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-10">
+      <main className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-8 sm:py-10">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 w-full">
           
           {/* Main Left Content Stream */}

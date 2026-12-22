@@ -65,16 +65,16 @@ export const CategoryShortcuts: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-[#0A0D14] border-b border-[#181F2C] py-4">
-      <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-3 w-full">
+    <div className="w-full bg-[#0A0D14] border-b border-[#181F2C] py-3 sm:py-4">
+      <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+        <div className="flex xl:grid xl:grid-cols-7 gap-2.5 sm:gap-3 w-full overflow-x-auto no-scrollbar snap-x snap-mandatory pb-0.5 xl:pb-0">
           {shortcuts.map((item) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.label}
                 href={item.href}
-                className="group flex items-center justify-between sm:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#111622] hover:bg-[#182030] border border-[#1E2738] hover:border-[#FFD21F]/60 shadow-sm hover:shadow-[0_8px_20px_-4px_rgba(255,210,31,0.25)] hover:-translate-y-1 transition-all duration-300 w-full"
+                className="group snap-start shrink-0 min-w-[155px] sm:min-w-[175px] xl:min-w-0 flex items-center justify-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#111622] hover:bg-[#182030] border border-[#1E2738] hover:border-[#FFD21F]/60 shadow-sm hover:shadow-[0_8px_20px_-4px_rgba(255,210,31,0.25)] hover:-translate-y-0.5 transition-all duration-300 xl:w-full"
               >
                 <div
                   className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-6"

@@ -121,20 +121,20 @@ export const Header: React.FC = () => {
   return (
     <header className="w-full z-50 sticky top-0 transition-all duration-300">
       {/* 1. Slim Announcement Bar */}
-      <div className="bg-[#0B0E14] border-b border-[#1A202C] text-xs py-2 w-full">
-        <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 flex flex-col md:flex-row items-center justify-between gap-2">
+      <div className="bg-[#0B0E14] border-b border-[#1A202C] text-xs py-1.5 sm:py-2 w-full">
+        <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 flex items-center justify-between gap-2">
           {/* Announcement text */}
-          <div className="flex items-center gap-2 text-gray-300">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#FFD21F]/20 text-[#FFD21F] animate-bounce-subtle">
+          <div className="flex items-center gap-2 text-gray-300 min-w-0">
+            <span className="inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-full bg-[#FFD21F]/20 text-[#FFD21F] animate-bounce-subtle">
               🚀
             </span>
-            <span className="font-medium">
-              Welcome to <strong className="text-white">UbaidBlogs</strong> — Learn, Grow & Stay Ahead!
+            <span className="font-medium truncate text-[11px] sm:text-xs">
+              Welcome to <strong className="text-white">UbaidBlogs</strong> — Learn, Grow &amp; Stay Ahead!
             </span>
           </div>
 
           {/* Top Utility Links & Socials */}
-          <div className="flex items-center gap-4 text-gray-400">
+          <div className="hidden sm:flex items-center gap-4 text-gray-400 shrink-0">
             <nav className="hidden lg:flex items-center gap-3 text-[11px] font-medium tracking-wide">
               <Link href="/about" className="hover:text-[#FFD21F] transition-colors">About Us</Link>
               <span className="text-gray-700">|</span>
@@ -209,7 +209,7 @@ export const Header: React.FC = () => {
             : 'bg-[#07090D] border-b border-[#151A24]'
         }`}
       >
-        <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-3.5 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-3 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-4">
           <Logo size="md" />
 
           {/* Desktop Navigation */}

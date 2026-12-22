@@ -25,6 +25,9 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
         <img
           src={post.featuredImage}
           alt={post.title}
+          width={640}
+          height={400}
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           loading="lazy"
         />
@@ -49,7 +52,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({
       </Link>
 
       {/* Card Body */}
-      <div className="p-5 flex flex-col flex-1 justify-between">
+      <div className="p-4 sm:p-5 flex flex-col flex-1 justify-between">
         <div>
           <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#FFD21F] transition-colors duration-200 line-clamp-2 leading-snug mb-2.5">
             <Link href={`/post/${post.slug}`}>

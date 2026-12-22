@@ -7,6 +7,7 @@ import { mergeAdsterraConfig } from '@/lib/adsterra';
 import { AdsterraProvider } from '@/components/ads/AdsterraContext';
 import { AdsterraGlobalScripts } from '@/components/ads/AdsterraGlobalScripts';
 import { ResponsiveAdBanner } from '@/components/ads/AdsterraBanner';
+import { ScrollToTop } from '@/components/common/ScrollToTop';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -170,10 +171,11 @@ export default function RootLayout({
           <div className="flex-1 w-full overflow-x-hidden">
             {children}
           </div>
-          <div className="w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-4">
+          <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-4">
             <ResponsiveAdBanner />
           </div>
           <Footer />
+          <ScrollToTop />
         </AdsterraProvider>
       </body>
     </html>
