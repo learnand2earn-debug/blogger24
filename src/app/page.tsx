@@ -103,9 +103,10 @@ export default function HomePage() {
                 </div>
                 <Link
                   href="/search?sort=newest"
+                  aria-label="View all latest articles"
                   className="group inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FFD21F] hover:text-[#FFE047] transition-colors"
                 >
-                  <span>View All</span>
+                  <span>View Latest</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -140,9 +141,10 @@ export default function HomePage() {
                 </div>
                 <Link
                   href="/search?sort=popular"
+                  aria-label="View all trending articles"
                   className="group inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FFD21F] hover:text-[#FFE047] transition-colors"
                 >
-                  <span>View All</span>
+                  <span>View Trending</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>

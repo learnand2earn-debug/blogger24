@@ -194,6 +194,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <img
                     src={post.featuredImage}
                     alt={post.title}
+                    width={64}
+                    height={64}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                 </div>
@@ -204,7 +208,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <h4 className="text-xs font-semibold text-gray-200 group-hover:text-[#FFD21F] transition-colors line-clamp-2 leading-snug">
                     {post.title}
                   </h4>
-                  <span className="text-[10px] text-gray-500 mt-1 block">
+                  <span className="text-[11px] text-gray-300 mt-1 block">
                     {post.readingTime}
                   </span>
                 </div>

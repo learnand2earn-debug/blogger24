@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { ExternalLink, Sparkles, ArrowUpRight } from 'lucide-react';
 import {
   BANNER_DIMENSIONS,
@@ -26,6 +26,7 @@ export const AdsterraBanner: React.FC<AdsterraBannerProps> = ({
   label = 'Advertisement',
 }) => {
   const { config, isAdAllowed } = useAdsterra();
+  const frameId = useId();
 
   if (!isAdAllowed) return null;
 
@@ -67,7 +68,7 @@ export const AdsterraBanner: React.FC<AdsterraBannerProps> = ({
         style={{ width: `${width}px`, maxWidth: '100%', minHeight: `${height}px` }}
       >
         <iframe
-          title={`Adsterra ${size}`}
+          title={`Adsterra ${size} (${frameId})`}
           srcDoc={srcDoc}
           width={width}
           height={height}

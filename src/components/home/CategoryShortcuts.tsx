@@ -86,7 +86,7 @@ export const CategoryShortcuts: React.FC = () => {
                   <span className="text-xs sm:text-sm font-semibold text-gray-200 group-hover:text-white truncate">
                     {item.label}
                   </span>
-                  <span className="text-[10px] text-gray-500 group-hover:text-[#FFD21F] transition-colors">
+                  <span className="text-[11px] text-gray-300 group-hover:text-[#FFD21F] transition-colors">
                     {item.count}
                   </span>
                 </div>
